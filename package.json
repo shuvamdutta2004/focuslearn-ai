@@ -1,0 +1,51 @@
+{
+  "name": "focuslearn-ai",
+  "displayName": "FocusLearn AI",
+  "description": "A context-aware coding learning assistant for VS Code.",
+  "version": "1.0.0",
+  "publisher": "focuslearn",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "focuslearn.start",
+        "title": "FocusLearn: Start"
+      },
+      {
+        "command": "focuslearn.explainSelection",
+        "title": "Explain Code (FocusLearn)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorHasSelection",
+          "command": "focuslearn.explainSelection",
+          "group": "navigation@100"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.5",
+    "@types/vscode": "^1.95.0",
+    "eslint": "^9.12.0",
+    "typescript": "^5.6.2"
+  }
+}
